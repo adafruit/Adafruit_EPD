@@ -48,6 +48,11 @@ ThinkInk_213_Mono_B72 display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_
 // The GDEY0213B74 is like the B74 above but is not 'shifted down' by 8 pixels
 // ThinkInk_213_Mono_GDEY0213B74 display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_SPI);
 
+// 2.13" 250x122 SSD1680 with "FPC-7528B" printed on the ribbon: bare #6383,
+// breakout #4197, FeatherWing #4195. Use this one if the top row is missing or
+// there is noise along the bottom edge.
+// ThinkInk_213_Mono_FPC7528B display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_SPI);
+
 // 2.13" Monochrome displays with 212x104 pixels and UC8151D chipset
 // ThinkInk_213_Mono_M21 display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_SPI);
 
