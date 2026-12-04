@@ -68,11 +68,8 @@
 ThinkInk_213_Grayscale4_MFGN display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY,
                                      EPD_SPI);
 
-// Same panel with "FPC-7528B" printed on the ribbon: bare #6383, breakout
-// #4197, FeatherWing #4195. Use this one if the top row is missing or there is
-// noise along the bottom edge.
-// ThinkInk_213_Grayscale4_FPC7528B display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS,
-//                                          EPD_BUSY, EPD_SPI);
+// 2.13" 250x122 4-gray, SSD1680(Z), ribbon FPC-7528B, colstart 8
+// ThinkInk_213_Grayscale4_FPC7528B display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_SPI);
 
 // 2.66" 296x152 4-gray, SSD1680 - bare display #6392 (ribbon FPC-A003)
 // ThinkInk_266_Grayscale4_MFGN display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY,
