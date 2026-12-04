@@ -65,14 +65,11 @@
 
 // 2.13" 250x122 4-gray, SSD1680(Z), panel GDEY0213B74
 //   FPC-A002: FeatherWing #4195 (post-2020 rev) / Pi bonnet #4687
-//   FPC-7528B: breakout #4197 / bare #6383 (SSD1680Z)
 ThinkInk_213_Grayscale4_MFGN display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY,
                                      EPD_SPI);
 
-// Same panel but with colstart=8: uncomment this version (and comment the one
-// above) if you see an ~8px strip on the display (e.g. the FPC-7528B revision).
-// ThinkInk_213_Grayscale4_MFGN display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS,
-// EPD_BUSY, EPD_SPI, /*colstart=*/8);
+// 2.13" 250x122 4-gray, SSD1680(Z), ribbon FPC-7528B, colstart 8
+// ThinkInk_213_Grayscale4_FPC7528B display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, EPD_SPI);
 
 // 2.66" 296x152 4-gray, SSD1680 - bare display #6392 (ribbon FPC-A003)
 // ThinkInk_266_Grayscale4_MFGN display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY,
