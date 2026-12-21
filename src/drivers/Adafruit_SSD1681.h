@@ -26,11 +26,15 @@
 #define SSD1681_READ_OTP 0x2D
 #define SSD1681_READ_STATUS 0x2F
 #define SSD1681_WRITE_LUT 0x32
+#define SSD1681_DISP_OPTION 0x37
 #define SSD1681_WRITE_BORDER 0x3C
+#define SSD1681_END_OPTION 0x3F
 #define SSD1681_SET_RAMXPOS 0x44
 #define SSD1681_SET_RAMYPOS 0x45
 #define SSD1681_SET_RAMXCOUNT 0x4E
 #define SSD1681_SET_RAMYCOUNT 0x4F
+#define SSD1681_NOP 0x7F
+#define SSD1681_LUT_SIZE 153
 
 /**************************************************************************/
 /*!
@@ -57,6 +61,15 @@ class Adafruit_SSD1681 : public Adafruit_EPD {
   void setRAMAddress(uint16_t x, uint16_t y);
   void setRAMWindow(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2);
   void busy_wait();
+
+  bool fastModeEnter(void);
+  bool fastSupported(void) {
+    return true;
+  }
+  void fastFullClean(void);
+  void fastWindow(uint16_t xb0, uint16_t xb1, uint16_t y0, uint16_t y1);
+  void fastUpdate(void);
+
   uint8_t _display_update_val = 0xF7;
 };
 
