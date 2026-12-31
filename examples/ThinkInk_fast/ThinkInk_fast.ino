@@ -8,26 +8,47 @@
 // short updates, the same amount toward black as toward white, so the panel
 // stays DC balanced. fastClean() wipes away the gray build-up now and then.
 //
-// Written for the Adafruit MagTag 2.9" (SSD1680). Mono mode only.
+// Written for the Adafruit MagTag 2.9" (SSD1680) and the 1.54" 200x200
+// (SSD1681). Mono mode only.
 
 #include "Adafruit_ThinkInk.h"
 
-#ifndef ARDUINO_MAGTAG29_ESP32S2 // MagTag has these pins in its variant
+#if defined(ARDUINO_ADAFRUIT_FEATHER_RP2040_THINKINK)
+#define EPD_DC PIN_EPD_DC       // ThinkInk 24-pin connector DC
+#define EPD_CS PIN_EPD_CS       // ThinkInk 24-pin connector CS
+#define EPD_BUSY PIN_EPD_BUSY   // ThinkInk 24-pin connector Busy
+#define EPD_RESET PIN_EPD_RESET // ThinkInk 24-pin connector Reset
+#define EPD_SPI &SPI1           // secondary SPI for ThinkInk
+#elif defined(ARDUINO_ADAFRUIT_FEATHER_ESP32S3) || \
+    defined(ARDUINO_ADAFRUIT_FEATHER_ESP32S3_NOPSRAM)
+#define EPD_DC 10    // Feather ESP32-S3 D10
+#define EPD_CS 9     // Feather ESP32-S3 D9
+#define EPD_BUSY 12  // Feather ESP32-S3 D12
+#define EPD_RESET 11 // Feather ESP32-S3 D11
+#define EPD_SPI &SPI // primary SPI
+#elif defined(ARDUINO_MAGTAG29_ESP32S2)
+// MagTag has the EPD pins in its variant
+#define EPD_SPI &SPI // primary SPI
+#else
 #define EPD_DC 10
 #define EPD_CS 9
 #define EPD_BUSY 7 // fast mode needs the BUSY pin
 #define EPD_RESET 8
+#define EPD_SPI &SPI // primary SPI
 #endif
 
-// Pick the panel on your MagTag. The ribbon label is printed on the panel:
+// Pick your panel by uncommenting one display line.
+
+// 1.54" Monochrome displays with 200x200 pixels and SSD1681 chipset
+// ThinkInk_154_Mono_D67 display(EPD_DC, EPD_RESET, EPD_CS, -1, EPD_BUSY,
+//                               EPD_SPI);
+
+// MagTag 2.9". The ribbon label is printed on the panel:
 // FPC-A005 -> EAAMFGN, FPC-7519 rev.b -> FPC7519.
-#ifdef MAGTAG_FPC7519
-ThinkInk_290_Grayscale4_FPC7519 display(EPD_DC, EPD_RESET, EPD_CS, -1, EPD_BUSY,
-                                        &SPI);
-#else
+// ThinkInk_290_Grayscale4_FPC7519 display(EPD_DC, EPD_RESET, EPD_CS, -1,
+//                                         EPD_BUSY, EPD_SPI);
 ThinkInk_290_Grayscale4_EAAMFGN display(EPD_DC, EPD_RESET, EPD_CS, -1, EPD_BUSY,
-                                        &SPI);
-#endif
+                                        EPD_SPI);
 
 #define WIPE_MS 4000UL   // balanced wipe this often
 #define CLEAN_MS 30000UL // full refresh this often
@@ -88,7 +109,7 @@ void loop() {
 
   display.clearBuffer();
   display.fillCircle(ball_x, ball_y, BALL_R, EPD_BLACK);
-  drawCube(220, 64, 26, angle);
+  drawCube(display.width() - 76, display.height() / 2, 26, angle);
   display.setTextColor(EPD_BLACK);
   display.setTextSize(2);
   display.setCursor(4, 4);
